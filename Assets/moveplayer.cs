@@ -8,6 +8,7 @@ public class movingObj : MonoBehaviour
     private Rigidbody2D reg;
     private Animator anim;
     public string isrun;
+    public float speed = 14f;
 
     // Start is called before the first frame update
     void Start()
@@ -19,38 +20,38 @@ public class movingObj : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        int x = 0;
-        int y = 0;
+        float x = 0;
+        float y = reg.linearVelocity.y;   // keep gravity when not pressing up/down
 
         if (Input.GetKey("right"))
         {
-            x = 10;
+            x = speed;
             transform.localScale = new Vector3(3, 3, 1);
             anim.SetBool(isrun, true);
         }
         else if (Input.GetKey("left"))
         {
-            x = -10;
+            x = -speed;
             transform.localScale = new Vector3(-3, 3, 1);
             anim.SetBool(isrun, true);
         }
         else if (Input.GetKey("up"))
         {
-            y = 10;
+            y = speed;
             anim.SetBool(isrun, false);
         }
         else if (Input.GetKey("down"))
         {
-            y = -10;
+            y = -speed;
             anim.SetBool(isrun, false);
         }
 
-        // ÇáÊÚÏíá: ÇáÑÌæÚ Åáì Idle ÚäÏ ÊÑß ÃÒÑÇÑ Çáíãíä æÇáÔãÇá
+        // Ø§Ù„ØªØ¹Ø¯ÙŠÙ„: Ø§Ù„Ø±Ø¬ÙˆØ¹ Ø¥Ù„Ù‰ Idle Ø¹Ù†Ø¯ ØªØ±Ùƒ Ø£Ø²Ø±Ø§Ø± Ø§Ù„ÙŠÙ…ÙŠÙ† ÙˆØ§Ù„Ø´Ù…Ø§Ù„
         if (x == 0)
         {
             anim.SetBool(isrun, false);
         }
 
-        reg.AddForce(new Vector2(x, y));
+        reg.linearVelocity = new Vector2(x, y);
     }
 }
